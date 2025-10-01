@@ -29,7 +29,7 @@ const HomePage = () => {
           return;
         }
 
-        const res = await fetch('http://localhost:5000/auth/me', {
+        const res = await fetch('https://codegen-backend-ww10.onrender.com/auth/me', {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -60,13 +60,13 @@ const HomePage = () => {
     // Mock Google OAuth flow
 
     // In real implementation, this would be:
-    window.location.href = 'http://localhost:5000/auth/google';
+    window.location.href = 'https://codegen-backend-ww10.onrender.com/auth/google';
   };
   const handleLogout = async () => {
     try {
       const token = localStorage.getItem('token');
       if (token) {
-        await fetch('http://localhost:5000/auth/logout', {
+        await fetch('https://codegen-backend-ww10.onrender.com/auth/logout', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,

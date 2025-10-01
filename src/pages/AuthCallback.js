@@ -22,7 +22,7 @@ const AuthCallback = () => {
 
         // Optionally, fetch user and persist to speed up UI
         try {
-          const res = await fetch('http://localhost:5000/auth/me', {
+          const res = await fetch('https://codegen-backend-ww10.onrender.com/auth/me', {
             method: 'GET',
             headers: {
               'Authorization': `Bearer ${token}`,

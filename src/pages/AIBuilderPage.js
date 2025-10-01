@@ -48,7 +48,7 @@ const AIBuilderPage = () => {
   const sendEvent = async (path, payload) => {
     try {
       const token = localStorage.getItem('token');
-      await fetch(`http://localhost:5000${path}`, {
+      await fetch(`https://codegen-backend-ww10.onrender.com${path}`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token || ''}`,
@@ -63,7 +63,7 @@ const AIBuilderPage = () => {
 
   const consumeStream = async (promptText, controller, progressMsgId) => {
     const token = localStorage.getItem('token');
-    const res = await fetch('http://localhost:5000/generate/stream', {
+    const res = await fetch('https://codegen-backend-ww10.onrender.com/generate/stream', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token || ''}`,
@@ -141,7 +141,7 @@ const AIBuilderPage = () => {
 
   const callNonStreamFallback = async (promptText, controller, statusMessageId, progressMsgId) => {
     const token = localStorage.getItem('token');
-    const res = await fetch('http://localhost:5000/generate', {
+    const res = await fetch('https://codegen-backend-ww10.onrender.com/generate', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token || ''}`,
